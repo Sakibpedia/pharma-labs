@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tox-risk-assessor"
+version = "1.0.0"
+description = "Derive an acceptable daily intake and margin of safety from toxicity study data."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "S M Nazmuz Sakib", email = "sakibpedia@gmail.com"}]
+license = {text = "MIT"}
+dependencies = ['matplotlib', 'numpy']
+
+[project.scripts]
+tox-risk-assessor = "toxa.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["toxa*"]

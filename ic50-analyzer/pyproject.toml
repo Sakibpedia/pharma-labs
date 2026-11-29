@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ic50-analyzer"
+version = "1.0.0"
+description = "Fit a four-parameter Hill curve to dose-response data and estimate IC50 or EC50."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "S M Nazmuz Sakib", email = "sakibpedia@gmail.com"}]
+license = {text = "MIT"}
+dependencies = ['matplotlib', 'numpy', 'scipy']
+
+[project.scripts]
+ic50-analyzer = "ic50.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ic50*"]

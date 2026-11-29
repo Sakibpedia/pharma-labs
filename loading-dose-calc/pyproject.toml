@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loading-dose-calc"
+version = "1.0.0"
+description = "Compute loading and maintenance doses from target concentration, volume and clearance."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "S M Nazmuz Sakib", email = "sakibpedia@gmail.com"}]
+license = {text = "MIT"}
+dependencies = ['matplotlib', 'numpy']
+
+[project.scripts]
+loading-dose-calc = "loadingdose.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["loadingdose*"]

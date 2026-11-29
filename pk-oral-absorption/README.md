@@ -1,0 +1,59 @@
+# pk-oral-absorption
+
+Estimate Cmax, Tmax and exposure for first-order oral absorption.
+
+**Author:** S M Nazmuz Sakib <sakibpedia@gmail.com>  
+**Copyright:** © 2026 S M Nazmuz Sakib. MIT licensed.
+
+## Why this tool exists
+
+Oral dosing adds an absorption step. The Bateman equation shows why a dose can peak later and lower than the same dose given intravenously.
+
+## Model / method
+
+`C(t) = F*D*ka / (V*(ka-ke)) * (exp(-ke*t) - exp(-ka*t))`
+
+## Detailed use cases
+
+See [docs/USE_CASES.md](docs/USE_CASES.md) for four worked scenarios with
+inputs, interpretation, and caveats.
+
+## Quick start (Python)
+
+```python
+from pkoral import analyze
+print(analyze())
+```
+
+## Quick start (Windows exe)
+
+```powershell
+.\dist\pk-oral-absorption\pk-oral-absorption.exe --json result.json
+```
+
+## Visuals
+
+- Diagram: `docs/images/pk-oral-absorption-workflow.svg`
+- Demo video: `docs/videos/pk-oral-absorption-demo.mp4`
+
+## Safety and scope
+
+Research and teaching software only. It is **not** a medical device and must
+not be used to make patient-specific dosing or treatment decisions. All outputs
+require review by a qualified professional.
+
+## Full application
+
+Complete CLI application with eight commands (`demo`, `functions`, `run`, `batch`, `report`, `config`, `about`, `version`), CSV batch processing, JSON job files, HTML reporting and optional logging. See [docs/CLI_GUIDE.md](docs/CLI_GUIDE.md).
+
+```powershell
+.\pk-oral-absorption.exe --help
+.\pk-oral-absorption.exe functions
+.\pk-oral-absorption.exe demo --json result.json
+```
+
+## Tests
+
+```bash
+python -m pytest -q
+```

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hill-simulator"
+version = "1.0.0"
+description = "Explore cooperativity, threshold behaviour and receptor occupancy with Hill curves."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "S M Nazmuz Sakib", email = "sakibpedia@gmail.com"}]
+license = {text = "MIT"}
+dependencies = ['matplotlib', 'numpy']
+
+[project.scripts]
+hill-simulator = "hillsim.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hillsim*"]

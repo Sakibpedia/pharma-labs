@@ -1,0 +1,300 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pharma Labs — 20 Analytical Tools</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;color:#152b3d;background:#f7f9fb}
+h1{font-size:2.2rem}.lead{color:#54687c}
+.card{background:#fff;border:1px solid #dce5ec;border-radius:12px;padding:1.2rem;margin:1.2rem 0}
+.card h2{margin-top:0;font-size:1.25rem}
+code{background:#eef3f7;padding:.2rem .4rem;border-radius:4px;display:inline-block}
+.media{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.media img,.media video{max-width:480px;max-height:260px;border:1px solid #dce5ec;border-radius:8px}
+.links a{color:#1f6f78}
+details{margin:.8rem 0}
+</style></head><body>
+<h1>Pharma Labs</h1>
+<p class="lead">20 pharmacological analytical tools by S M Nazmuz Sakib ·
+sakibpedia@gmail.com · © 2026 · MIT licensed · research and teaching use only.</p>
+<p class="lead">Each tool has its own repository, Windows executable, diagram,
+demo video and four detailed use cases. None of these tools is a medical device.</p>
+
+<article class="card">
+  <h2>1. One-Compartment IV Bolus Analyzer</h2>
+  <p>Simulate one-compartment IV bolus kinetics, half-life, AUC and clearance.</p>
+  <code>C(t) = (D / V) * exp(-k * t); t1/2 = ln2 / k; AUC = D / CL</code>
+  <div class="media">
+    <img src="pk-onecomp/docs/images/pk-onecomp-workflow.svg" alt="pk-onecomp workflow">
+    <video controls preload="none" src="pk-onecomp/docs/videos/pk-onecomp-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="pk-onecomp/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Teaching PK basics</b> — A student needs to see how dose and volume set the starting concentration. <i>Doubling dose doubles C(0) and AUC; changing V changes C(0) but not AUC.</i></li><li><b>First-in-human planning</b> — An early study team explores a 100 mg IV dose before measuring any data. <i>The model gives a hypothesis curve to compare with observed samples.</i></li><li><b>Half-life estimation</b> — A lab has a single elimination rate from a pilot study. <i>t1/2 = 0.693/k gives the expected sampling window.</i></li><li><b>Exposure comparison</b> — Two doses are compared at the same clearance. <i>AUC scales linearly with dose in a one-compartment linear model.</i></li></ol></details>
+  <p class="links"><a href="pk-onecomp/README.md">README</a> ·
+  <a href="pk-onecomp/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/pk-onecomp/pk-onecomp.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>2. Two-Compartment Distribution Model</h2>
+  <p>Model central and peripheral compartments with distribution and elimination rates.</p>
+  <code>dA1/dt = -(k12+k10)A1 + k21A2 ; dA2/dt = k12A1 - k21A2</code>
+  <div class="media">
+    <img src="pk-twocomp/docs/images/pk-twocomp-workflow.svg" alt="pk-twocomp workflow">
+    <video controls preload="none" src="pk-twocomp/docs/videos/pk-twocomp-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="pk-twocomp/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Biphasic concentration data</b> — A plot shows a steep early drop then a slow tail. <i>The model separates distribution from elimination phases.</i></li><li><b>Sampling schedule design</b> — A team must choose late time points. <i>The terminal slope suggests when to sample for an accurate half-life.</i></li><li><b>Loading dose reasoning</b> — The central compartment falls quickly after IV injection. <i>Distribution away from plasma explains why plasma levels drop before elimination.</i></li><li><b>Model comparison</b> — A one-compartment fit leaves systematic residuals. <i>A two-compartment fit can be compared against the same dataset.</i></li></ol></details>
+  <p class="links"><a href="pk-twocomp/README.md">README</a> ·
+  <a href="pk-twocomp/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/pk-twocomp/pk-twocomp.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>3. Oral Absorption and Bateman Curve</h2>
+  <p>Estimate Cmax, Tmax and exposure for first-order oral absorption.</p>
+  <code>C(t) = F*D*ka / (V*(ka-ke)) * (exp(-ke*t) - exp(-ka*t))</code>
+  <div class="media">
+    <img src="pk-oral-absorption/docs/images/pk-oral-absorption-workflow.svg" alt="pk-oral-absorption workflow">
+    <video controls preload="none" src="pk-oral-absorption/docs/videos/pk-oral-absorption-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="pk-oral-absorption/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Formulation comparison</b> — Two formulations have different absorption rates. <i>A faster ka raises Cmax and shortens Tmax with the same AUC.</i></li><li><b>Food-effect study</b> — Food slows absorption of a compound. <i>The model predicts a lower, later peak.</i></li><li><b>Dosing frequency</b> — A team wonders whether twice-daily dosing is feasible. <i>Tmax and half-life together indicate accumulation risk.</i></li><li><b>Bioavailability check</b> — Only part of the dose reaches circulation. <i>F scales the entire curve and AUC proportionally.</i></li></ol></details>
+  <p class="links"><a href="pk-oral-absorption/README.md">README</a> ·
+  <a href="pk-oral-absorption/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/pk-oral-absorption/pk-oral-absorption.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>4. Therapeutic Window Interval Designer</h2>
+  <p>Choose a dosing interval that keeps concentrations inside a target window.</p>
+  <code>tau = ln(Cmax_target / Cmin_target) / ke</code>
+  <div class="media">
+    <img src="dose-interval-designer/docs/images/dose-interval-designer-workflow.svg" alt="dose-interval-designer workflow">
+    <video controls preload="none" src="dose-interval-designer/docs/videos/dose-interval-designer-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="dose-interval-designer/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Narrow therapeutic index</b> — A drug has a small gap between effective and toxic levels. <i>The interval keeps the peak-to-trough ratio inside that gap.</i></li><li><b>Renal impairment scenario</b> — Elimination slows, so the interval lengthens. <i>The model shows how much extra time is needed.</i></li><li><b>Once-daily check</b> — A team wants a 24-hour schedule. <i>Compare the required tau with 24 hours; extend or split the dose.</i></li><li><b>Loading nuance</b> — A rapid target concentration is needed. <i>A loading dose reaches the window immediately; tau maintains it.</i></li></ol></details>
+  <p class="links"><a href="dose-interval-designer/README.md">README</a> ·
+  <a href="dose-interval-designer/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/dose-interval-designer/dose-interval-designer.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>5. Loading and Maintenance Dose Calculator</h2>
+  <p>Compute loading and maintenance doses from target concentration, volume and clearance.</p>
+  <code>LD = Ctarget * Vd / F ; MD = Ctarget * CL * tau / F</code>
+  <div class="media">
+    <img src="loading-dose-calc/docs/images/loading-dose-calc-workflow.svg" alt="loading-dose-calc workflow">
+    <video controls preload="none" src="loading-dose-calc/docs/videos/loading-dose-calc-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="loading-dose-calc/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Rapid onset</b> — A serious infection needs immediate levels. <i>The loading dose reaches target without waiting four half-lives.</i></li><li><b>Chronic therapy</b> — A drug is taken long term. <i>The maintenance dose equals the amount cleared each interval.</i></li><li><b>Bioavailability change</b> — Switching from IV to oral. <i>F scales both doses upward when oral absorption is incomplete.</i></li><li><b>Obesity or oedema</b> — Volume of distribution changes. <i>A larger Vd raises the loading dose but not the maintenance dose.</i></li></ol></details>
+  <p class="links"><a href="loading-dose-calc/README.md">README</a> ·
+  <a href="loading-dose-calc/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/loading-dose-calc/loading-dose-calc.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>6. Renal Function Dose Adjuster</h2>
+  <p>Estimate creatinine clearance and scale doses for reduced renal function.</p>
+  <code>CrCl = (140-age)*weight/(72*SCr) * 0.85 (female); dose = normal * CrCl/90</code>
+  <div class="media">
+    <img src="renal-dose-adjuster/docs/images/renal-dose-adjuster-workflow.svg" alt="renal-dose-adjuster workflow">
+    <video controls preload="none" src="renal-dose-adjuster/docs/videos/renal-dose-adjuster-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="renal-dose-adjuster/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Elderly patient</b> — Age and muscle mass reduce creatinine generation. <i>Estimated CrCl falls and the dose fraction drops.</i></li><li><b>Acute kidney injury</b> — Serum creatinine rises quickly. <i>Repeated estimates show how the dose should change over days.</i></li><li><b>Extended-interval dosing</b> — A team prefers to keep the dose and lengthen the interval. <i>The tool reports an interval multiplier as an alternative.</i></li><li><b>Dialysis consideration</b> — Very low CrCl falls outside the formula&#x27;s useful range. <i>The output flags that a specialist decision is required.</i></li></ol></details>
+  <p class="links"><a href="renal-dose-adjuster/README.md">README</a> ·
+  <a href="renal-dose-adjuster/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/renal-dose-adjuster/renal-dose-adjuster.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>7. Hepatic Clearance Well-Stirred Model</h2>
+  <p>Estimate hepatic extraction and clearance from blood flow, free fraction and intrinsic clearance.</p>
+  <code>CLh = Qh * fu * CLint / (Qh + fu * CLint); ER = CLh / Qh</code>
+  <div class="media">
+    <img src="hepatic-clearance-model/docs/images/hepatic-clearance-model-workflow.svg" alt="hepatic-clearance-model workflow">
+    <video controls preload="none" src="hepatic-clearance-model/docs/videos/hepatic-clearance-model-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="hepatic-clearance-model/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Low-extraction drug</b> — CLint is small relative to blood flow. <i>Clearance is roughly fu times CLint and sensitive to enzyme inhibition.</i></li><li><b>High-extraction drug</b> — CLint is large relative to flow. <i>Clearance approaches liver blood flow and is flow-limited.</i></li><li><b>Protein binding change</b> — Displacement raises fu. <i>For low-extraction drugs, free clearance rises proportionally.</i></li><li><b>Hepatic impairment</b> — Blood flow or intrinsic clearance falls. <i>The model quantifies which parameter dominates.</i></li></ol></details>
+  <p class="links"><a href="hepatic-clearance-model/README.md">README</a> ·
+  <a href="hepatic-clearance-model/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/hepatic-clearance-model/hepatic-clearance-model.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>8. Protein Binding and Distribution Calculator</h2>
+  <p>Compute free fraction and its effect on apparent volume of distribution.</p>
+  <code>fu = 1/(1 + Ka*P); Vd = Vp + (fu/fu_t) * Vt</code>
+  <div class="media">
+    <img src="protein-binding-calc/docs/images/protein-binding-calc-workflow.svg" alt="protein-binding-calc workflow">
+    <video controls preload="none" src="protein-binding-calc/docs/videos/protein-binding-calc-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="protein-binding-calc/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Displacement interaction</b> — A second drug displaces the first from albumin. <i>Free fraction rises; total concentration may fall while free concentration rises.</i></li><li><b>Hypoalbuminaemia</b> — Protein levels are low. <i>The model predicts a larger free fraction.</i></li><li><b>Vd interpretation</b> — A drug has a large apparent Vd. <i>Strong tissue binding, not just low plasma binding, can explain it.</i></li><li><b>Assay planning</b> — Only total drug was measured. <i>Free fraction is needed to compare with in vitro potency.</i></li></ol></details>
+  <p class="links"><a href="protein-binding-calc/README.md">README</a> ·
+  <a href="protein-binding-calc/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/protein-binding-calc/protein-binding-calc.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>9. Dose-Response and IC50 Fitter</h2>
+  <p>Fit a four-parameter Hill curve to dose-response data and estimate IC50 or EC50.</p>
+  <code>Y = bottom + (top-bottom) / (1 + (IC50/X)^hill)</code>
+  <div class="media">
+    <img src="ic50-analyzer/docs/images/ic50-analyzer-workflow.svg" alt="ic50-analyzer workflow">
+    <video controls preload="none" src="ic50-analyzer/docs/videos/ic50-analyzer-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="ic50-analyzer/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Enzyme inhibitor screen</b> — A compound series is tested at eight concentrations. <i>The fit gives comparable IC50 values across compounds.</i></li><li><b>Potency shift</b> — A mutation changes the response curve. <i>Compare IC50 and Hill slope, not just one point.</i></li><li><b>Assay quality</b> — The bottom asymptote does not reach zero. <i>A fitted bottom parameter prevents biased IC50 estimates.</i></li><li><b>Partial agonist</b> — Maximum response is below the reference. <i>The top parameter quantifies efficacy separately from potency.</i></li></ol></details>
+  <p class="links"><a href="ic50-analyzer/README.md">README</a> ·
+  <a href="ic50-analyzer/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/ic50-analyzer/ic50-analyzer.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>10. Bliss Independence Combination Analyzer</h2>
+  <p>Quantify combination effects against the Bliss independence expectation.</p>
+  <code>E_expected = E1 + E2 - E1*E2 ; score = E_observed - E_expected</code>
+  <div class="media">
+    <img src="bliss-synergy/docs/images/bliss-synergy-workflow.svg" alt="bliss-synergy workflow">
+    <video controls preload="none" src="bliss-synergy/docs/videos/bliss-synergy-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="bliss-synergy/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Antiviral combination</b> — Two drugs target different steps. <i>A positive score suggests more killing than independent action.</i></li><li><b>Antagonism check</b> — One drug reduces the effect of another. <i>A negative score flags antagonism for follow-up.</i></li><li><b>Screen triage</b> — Hundreds of pairs are tested. <i>A single score lets teams rank pairs for confirmation.</i></li><li><b>Dose matrix</b> — Several dose pairs are available. <i>The score can be mapped across the matrix.</i></li></ol></details>
+  <p class="links"><a href="bliss-synergy/README.md">README</a> ·
+  <a href="bliss-synergy/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/bliss-synergy/bliss-synergy.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>11. Loewe Additivity Combination Index</h2>
+  <p>Compute a combination index using the Loewe additivity reference model.</p>
+  <code>CI = d1/D1 + d2/D2 (at a fixed effect level)</code>
+  <div class="media">
+    <img src="loewe-synergy/docs/images/loewe-synergy-workflow.svg" alt="loewe-synergy workflow">
+    <video controls preload="none" src="loewe-synergy/docs/videos/loewe-synergy-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="loewe-synergy/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Fixed-effect comparison</b> — Both drugs reach 50% effect alone at known doses. <i>The CI says whether the combination needs less total drug.</i></li><li><b>Dose-sparing claim</b> — A pair allows lower doses of each agent. <i>CI below one supports a dose-sparing interpretation.</i></li><li><b>Mechanism contrast</b> — Two pairs have the same Bliss score. <i>Loewe can classify them differently, which is scientifically informative.</i></li><li><b>Follow-up design</b> — A screen finds a strong pair. <i>CI guides which dose ratio to test in confirmatory experiments.</i></li></ol></details>
+  <p class="links"><a href="loewe-synergy/README.md">README</a> ·
+  <a href="loewe-synergy/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/loewe-synergy/loewe-synergy.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>12. Hill Coefficient and Threshold Simulator</h2>
+  <p>Explore cooperativity, threshold behaviour and receptor occupancy with Hill curves.</p>
+  <code>theta = C^n / (EC50^n + C^n)</code>
+  <div class="media">
+    <img src="hill-simulator/docs/images/hill-simulator-workflow.svg" alt="hill-simulator workflow">
+    <video controls preload="none" src="hill-simulator/docs/videos/hill-simulator-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="hill-simulator/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Cooperativity teaching</b> — A receptor binds oxygen cooperatively. <i>n&gt;1 gives a sigmoidal, switch-like curve.</i></li><li><b>Threshold detection</b> — A cellular response only appears above a concentration. <i>A high Hill slope models a sharp threshold.</i></li><li><b>Partial occupancy</b> — A ligand occupies only a fraction of receptors. <i>The curve quantifies occupancy at each concentration.</i></li><li><b>Sensitivity analysis</b> — Small measurement errors near EC50 matter most. <i>The steepest part of the curve identifies that region.</i></li></ol></details>
+  <p class="links"><a href="hill-simulator/README.md">README</a> ·
+  <a href="hill-simulator/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/hill-simulator/hill-simulator.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>13. Enzyme Inhibition Mechanism Fitter</h2>
+  <p>Distinguish competitive, non-competitive and uncompetitive inhibition from rate data.</p>
+  <code>v = Vmax*[S]/(Km(1+[I]/Ki)+[S]) for competitive inhibition</code>
+  <div class="media">
+    <img src="enzyme-inhibition/docs/images/enzyme-inhibition-workflow.svg" alt="enzyme-inhibition workflow">
+    <video controls preload="none" src="enzyme-inhibition/docs/videos/enzyme-inhibition-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="enzyme-inhibition/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Hit characterisation</b> — A screening hit reduces activity. <i>A competitive pattern suggests active-site binding.</i></li><li><b>Ki estimation</b> — A team needs a reversible inhibition constant. <i>Fitting across inhibitor concentrations yields Ki.</i></li><li><b>Mechanism discrimination</b> — Two compounds have the same IC50. <i>Different Km/Vmax patterns reveal different mechanisms.</i></li><li><b>Assay design</b> — Substrate concentration affects apparent IC50. <i>The model shows why IC50 depends on [S] for competitive inhibitors.</i></li></ol></details>
+  <p class="links"><a href="enzyme-inhibition/README.md">README</a> ·
+  <a href="enzyme-inhibition/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/enzyme-inhibition/enzyme-inhibition.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>14. In Vitro Metabolic Stability Scaler</h2>
+  <p>Estimate in vitro half-life, intrinsic clearance and hepatic scaling.</p>
+  <code>CLint = 0.693 / t1/2 * (incubation volume / protein amount)</code>
+  <div class="media">
+    <img src="metabolic-stability/docs/images/metabolic-stability-workflow.svg" alt="metabolic-stability workflow">
+    <video controls preload="none" src="metabolic-stability/docs/videos/metabolic-stability-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="metabolic-stability/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Compound ranking</b> — Several analogues are screened. <i>A longer in vitro half-life suggests lower intrinsic clearance.</i></li><li><b>Species comparison</b> — Mouse and human microsomes give different slopes. <i>Scaled CLint highlights species differences.</i></li><li><b>IVIVE planning</b> — A team needs a starting clearance for a model. <i>The scaled value feeds a well-stirred hepatic model.</i></li><li><b>Assay QC</b> — Percent remaining does not decline monotonically. <i>The fit warns that the assay may be unreliable.</i></li></ol></details>
+  <p class="links"><a href="metabolic-stability/README.md">README</a> ·
+  <a href="metabolic-stability/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/metabolic-stability/metabolic-stability.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>15. CYP DDI Risk Scorer</h2>
+  <p>Score drug-drug interaction risk from inhibitor potency, exposure and induction signals.</p>
+  <code>R = [I]/Ki ; R &gt; 0.1 suggests further investigation</code>
+  <div class="media">
+    <img src="ddi-interaction-scorer/docs/images/ddi-interaction-scorer-workflow.svg" alt="ddi-interaction-scorer workflow">
+    <video controls preload="none" src="ddi-interaction-scorer/docs/videos/ddi-interaction-scorer-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="ddi-interaction-scorer/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Early triage</b> — A hit inhibits CYP3A4 in vitro. <i>The ratio indicates whether a follow-up assay is needed.</i></li><li><b>Multiple enzymes</b> — Several CYPs are inhibited. <i>Scores are computed per enzyme and ranked.</i></li><li><b>Induction signals</b> — A compound increases enzyme expression. <i>An induction flag raises the risk category.</i></li><li><b>Study design</b> — A clinical DDI study is being planned. <i>The score supports choosing which probe substrate to test.</i></li></ol></details>
+  <p class="links"><a href="ddi-interaction-scorer/README.md">README</a> ·
+  <a href="ddi-interaction-scorer/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/ddi-interaction-scorer/ddi-interaction-scorer.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>16. hERG / QT Prolongation Risk Estimator</h2>
+  <p>Estimate a safety margin from hERG potency and unbound plasma concentration.</p>
+  <code>margin = hERG IC50 / unbound Cmax ; margin &lt; 30 is a flag</code>
+  <div class="media">
+    <img src="qt-prolongation-risk/docs/images/qt-prolongation-risk-workflow.svg" alt="qt-prolongation-risk workflow">
+    <video controls preload="none" src="qt-prolongation-risk/docs/videos/qt-prolongation-risk-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="qt-prolongation-risk/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Lead optimisation</b> — A potent compound has weak hERG activity. <i>A large margin supports progression.</i></li><li><b>Safety flag</b> — hERG potency is close to plasma levels. <i>A small margin triggers a follow-up patch clamp study.</i></li><li><b>Free vs total</b> — Only total concentration was measured. <i>Using free concentration gives a more meaningful margin.</i></li><li><b>Portfolio review</b> — Many compounds are ranked. <i>Margins allow a consistent comparison across series.</i></li></ol></details>
+  <p class="links"><a href="qt-prolongation-risk/README.md">README</a> ·
+  <a href="qt-prolongation-risk/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/qt-prolongation-risk/qt-prolongation-risk.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>17. Dissolution and Release Kinetics Modeler</h2>
+  <p>Model drug release with Noyes-Whitney and Higuchi approximations.</p>
+  <code>Noyes-Whitney: dC/dt = k*(Cs-C); Higuchi: Q = sqrt(D*eps*(2A-eps*Cs)*t)</code>
+  <div class="media">
+    <img src="formulation-dissolution/docs/images/formulation-dissolution-workflow.svg" alt="formulation-dissolution workflow">
+    <video controls preload="none" src="formulation-dissolution/docs/videos/formulation-dissolution-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="formulation-dissolution/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Immediate release</b> — A tablet dissolves rapidly. <i>The Noyes-Whitney curve approaches the saturation limit.</i></li><li><b>Matrix tablet</b> — A polymer matrix controls release. <i>Higuchi gives the square-root-of-time profile.</i></li><li><b>Formulation screening</b> — Two excipients change the release rate. <i>Compare the fitted rate constants.</i></li><li><b>IVIVC exploration</b> — Dissolution and plasma data are both available. <i>A release profile can be aligned with absorption.</i></li></ol></details>
+  <p class="links"><a href="formulation-dissolution/README.md">README</a> ·
+  <a href="formulation-dissolution/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/formulation-dissolution/formulation-dissolution.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>18. pH-Solubility Predictor for Ionisable Drugs</h2>
+  <p>Predict how pH changes the solubility of weak acids and weak bases.</p>
+  <code>Acid: S = S0(1+10^(pH-pKa)); Base: S = S0(1+10^(pKa-pH))</code>
+  <div class="media">
+    <img src="solubility-ph-predictor/docs/images/solubility-ph-predictor-workflow.svg" alt="solubility-ph-predictor workflow">
+    <video controls preload="none" src="solubility-ph-predictor/docs/videos/solubility-ph-predictor-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="solubility-ph-predictor/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Weak base</b> — A basic compound dissolves in the stomach. <i>The model predicts a sharp drop as pH rises.</i></li><li><b>Weak acid</b> — An acidic compound dissolves better in the intestine. <i>The opposite pH trend appears.</i></li><li><b>Formulation pH</b> — A liquid formulation has a adjustable pH. <i>A pH-solubility curve guides buffer selection.</i></li><li><b>Precipitation risk</b> — A drug dissolves then precipitates downstream. <i>The profile flags the pH region where solubility collapses.</i></li></ol></details>
+  <p class="links"><a href="solubility-ph-predictor/README.md">README</a> ·
+  <a href="solubility-ph-predictor/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/solubility-ph-predictor/solubility-ph-predictor.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>19. Bioequivalence Confidence Interval Tool</h2>
+  <p>Evaluate 80-125% bioequivalence criteria from log-transformed ratio data.</p>
+  <code>90% CI for geometric mean ratio; acceptance 80.00%-125.00%</code>
+  <div class="media">
+    <img src="bioequivalence-stats/docs/images/bioequivalence-stats-workflow.svg" alt="bioequivalence-stats workflow">
+    <video controls preload="none" src="bioequivalence-stats/docs/videos/bioequivalence-stats-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="bioequivalence-stats/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Generic product</b> — A generic tablet is compared with the reference. <i>Both CI limits must lie inside 80-125%.</i></li><li><b>Power planning</b> — A team estimates how many subjects are needed. <i>Variability drives the width of the interval.</i></li><li><b>High variability</b> — The CI is too wide despite a good point estimate. <i>The tool shows that the study was underpowered.</i></li><li><b>Reporting</b> — A regulator needs the geometric mean ratio. <i>The output reports the ratio and both limits.</i></li></ol></details>
+  <p class="links"><a href="bioequivalence-stats/README.md">README</a> ·
+  <a href="bioequivalence-stats/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/bioequivalence-stats/bioequivalence-stats.exe">Windows exe</a></p>
+</article>
+<article class="card">
+  <h2>20. NOAEL-Based Toxicological Risk Assessor</h2>
+  <p>Derive an acceptable daily intake and margin of safety from toxicity study data.</p>
+  <code>ADI = NOAEL / UF ; MoS = NOAEL / exposure ; risk = exposure / ADI</code>
+  <div class="media">
+    <img src="tox-risk-assessor/docs/images/tox-risk-assessor-workflow.svg" alt="tox-risk-assessor workflow">
+    <video controls preload="none" src="tox-risk-assessor/docs/videos/tox-risk-assessor-demo.mp4"></video>
+  </div>
+  <details><summary>Full application commands</summary><p><code>demo · functions · run · batch · report · config · examples · plot · interactive · nca · simulate · bootstrap · scale · proportionality · validate · about · version</code><br>See <a href="tox-risk-assessor/docs/CLI_GUIDE.md">CLI guide</a></p></details>
+  <details><summary>Four detailed use cases</summary><ol><li><b>Food contaminant</b> — A NOAEL comes from a feeding study. <i>ADI provides a daily intake benchmark.</i></li><li><b>Occupational exposure</b> — Workers are exposed by inhalation. <i>The margin of safety shows how far exposure is from the NOAEL.</i></li><li><b>Uncertainty factors</b> — The database is incomplete. <i>A larger factor lowers the ADI.</i></li><li><b>Mixture screening</b> — Several compounds share a pathway. <i>Hazard quotients can be summed as a screening step.</i></li></ol></details>
+  <p class="links"><a href="tox-risk-assessor/README.md">README</a> ·
+  <a href="tox-risk-assessor/docs/USE_CASES.md">Use cases</a> ·
+  <a href="dist/tox-risk-assessor/tox-risk-assessor.exe">Windows exe</a></p>
+</article>
+</body></html>

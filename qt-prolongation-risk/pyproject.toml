@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qt-prolongation-risk"
+version = "1.0.0"
+description = "Estimate a safety margin from hERG potency and unbound plasma concentration."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "S M Nazmuz Sakib", email = "sakibpedia@gmail.com"}]
+license = {text = "MIT"}
+dependencies = ['matplotlib', 'numpy']
+
+[project.scripts]
+qt-prolongation-risk = "qtrisk.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["qtrisk*"]

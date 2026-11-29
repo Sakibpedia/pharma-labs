@@ -1,0 +1,3 @@
+row,function,status,result
+1,analyze,ok,"{""model"": ""4-parameter Hill"", ""fit"": {""bottom"": 5.0, ""top"": 95.00000000000001, ""ic50"": 8.000000000000002, ""hill_slope"": 1.2999999999999998}}"
+2,analyze,ok,"{""model"": ""4-parameter Hill"", ""fit"": {""bottom"": 5.0, ""top"": 95.00000000000001, ""ic50"": 8.000000000000002, ""hill_slope"": 1.2999999999999998}}"

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ddi-interaction-scorer"
+version = "1.0.0"
+description = "Score drug-drug interaction risk from inhibitor potency, exposure and induction signals."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "S M Nazmuz Sakib", email = "sakibpedia@gmail.com"}]
+license = {text = "MIT"}
+dependencies = ['matplotlib', 'numpy']
+
+[project.scripts]
+ddi-interaction-scorer = "ddirisk.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ddirisk*"]
